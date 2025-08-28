@@ -25,8 +25,9 @@ class Car {
 
     this.damaged = false;
 
+    const randomCar = Math.floor(Math.random() * 4);
     this.img = new Image();
-    this.img.src = "car.png";
+    this.img.src = "car" + randomCar + ".png";
 
     this.mask = document.createElement("canvas");
     this.mask.width = width;
