@@ -21,6 +21,12 @@ class Road{
         ];
     }
 
+    getLane(x){
+        const laneWidth = this.width / this.laneCount;
+        const laneIndex = Math.floor((x - this.left) / laneWidth);
+        return Math.max(0, Math.min(this.laneCount - 1, laneIndex));
+    }
+
     getLaneCenter(laneIndex){
         const laneWidth = this.width / this.laneCount;
         return this.left + laneWidth / 2 + Math.min(laneIndex, this.laneCount - 1) * laneWidth;

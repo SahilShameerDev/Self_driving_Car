@@ -11,6 +11,7 @@ class Car {
     this.maxSpeed = maxSpeed;
     this.friction = 0.05;
     this.angle = 0;
+    this.fitness = 0;
 
     this.useBrain = controlType === "AI";
 

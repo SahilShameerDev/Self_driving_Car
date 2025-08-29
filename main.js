@@ -11,7 +11,7 @@ const networkCtx = networkCanvas.getContext("2d");
 
 const road = new Road(carCanvas.width / 2, carCanvas.width * 0.9);
 
-const numberOfCars = 10;
+const numberOfCars = 1;
 const cars = generateCars(numberOfCars);
 
 let bestCar = cars[0];
@@ -44,10 +44,23 @@ const animate = (time) => {
   for(let i=0; i<cars.length; i++){
     cars[i].update( road.borders, traffic );
   }
+  for(const car of cars){
+      // Primary fitness is based on distance traveled (smaller 'y' is better)
+      car.fitness = -car.y;
 
-  bestCar = cars.find(
-    c=>c.y===Math.min(...cars.map(c=>c.y))
-  )
+      // Penalize for being off the center of the lane
+      const laneIndex = road.getLane(car.x);
+      const laneCenter = road.getLaneCenter(laneIndex);
+      const distFromCenter = Math.abs(car.x - laneCenter);
+      
+      // Apply a penalty. Squaring it makes larger deviations much worse.
+      car.fitness -= (distFromCenter / (road.width/2))**2;
+  }
+
+  const undamagedCars = cars.filter(c => !c.damaged);
+  bestCar = undamagedCars.find(
+    c=>c.fitness === Math.max(...undamagedCars.map(c=>c.fitness))
+  ) || cars[0];
 
   carCtx.save();
   carCtx.translate(0, -bestCar.y + carCanvas.height * 0.5);
